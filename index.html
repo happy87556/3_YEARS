@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Coming Soon</title>
+    <style>
+        @import url("https://fonts.googleapis.com/css?family=Raleway");
+
+        :root {
+            --glow-color: hsl(186 100% 69%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            margin: 0;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: black;
+            font-family: "Raleway", sans-serif;
+        }
+
+        #app {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            width: 100%;
+            height: 100%;
+        }
+
+        .glowing-btn {
+            position: relative;
+            color: var(--glow-color);
+            cursor: pointer;
+            padding: 0.35em 1em;
+            border: 0.15em solid var(--glow-color);
+            border-radius: 0.45em;
+            background: none;
+            perspective: 2em;
+            font-size: 2.5em;
+            font-weight: 900;
+            letter-spacing: 0.5em;
+            text-align: center;
+            box-shadow: inset 0px 0px 0.5em 0px var(--glow-color),
+                0px 0px 0.5em 0px var(--glow-color);
+            animation: border-flicker 2s linear infinite;
+        }
+
+        .glowing-txt {
+            text-shadow: 0 0 0.125em hsl(0 0% 100% / 0.3),
+                0 0 0.45em var(--glow-color);
+            animation: text-flicker 3s linear infinite;
+        }
+
+        .faulty-letter {
+            opacity: 0.5;
+            animation: faulty-flicker 2s linear infinite;
+        }
+
+        .glowing-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            opacity: 0.7;
+            filter: blur(1em);
+            transform: translateY(120%) rotateX(95deg) scale(1, 0.35);
+            background: var(--glow-color);
+            pointer-events: none;
+        }
+
+        .glowing-btn:hover {
+            color: rgba(0, 0, 0, 0.8);
+            text-shadow: none;
+            animation: none;
+        }
+
+        .glowing-btn:hover .glowing-txt {
+            animation: none;
+        }
+
+        .glowing-btn:hover .faulty-letter {
+            animation: none;
+            text-shadow: none;
+            opacity: 1;
+        }
+
+        .glowing-btn:hover:before {
+            filter: blur(1.5em);
+            opacity: 1;
+        }
+
+        @keyframes faulty-flicker {
+            0% {
+                opacity: 0.1;
+            }
+
+            2% {
+                opacity: 0.1;
+            }
+
+            4% {
+                opacity: 0.5;
+            }
+
+            19% {
+                opacity: 0.5;
+            }
+
+            21% {
+                opacity: 0.1;
+            }
+
+            23% {
+                opacity: 1;
+            }
+
+            80% {
+                opacity: 0.5;
+            }
+
+            87% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes text-flicker {
+            0% {
+                opacity: 0.1;
+            }
+
+            2% {
+                opacity: 1;
+            }
+
+            8% {
+                opacity: 0.1;
+            }
+
+            9% {
+                opacity: 1;
+            }
+
+            12% {
+                opacity: 0.1;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            25% {
+                opacity: 0.3;
+            }
+
+            30% {
+                opacity: 1;
+            }
+
+            70% {
+                opacity: 0.7;
+            }
+
+            72% {
+                opacity: 0.2;
+            }
+
+            77% {
+                opacity: 0.9;
+            }
+
+            100% {
+                opacity: 0.9;
+            }
+        }
+
+        @keyframes border-flicker {
+            0% {
+                opacity: 0.1;
+            }
+
+            2% {
+                opacity: 1;
+            }
+
+            4% {
+                opacity: 0.1;
+            }
+
+            8% {
+                opacity: 1;
+            }
+
+            70% {
+                opacity: 0.7;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @media only screen and (max-width: 600px) {
+            .glowing-btn {
+                font-size: 1.5em;
+            }
+        }
+
+        canvas {
+            display: block;
+            position: fixed;
+            z-index: -1;
+            top: 0;
+        }
+
+        #osama-btn,
+        #jalal-btn,
+        #xz-btn {
+            position: absolute;
+            top: 10px;
+            padding: 10px 20px;
+            background-color: hsl(186 100% 69%);
+            color: blue;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            text-transform: uppercase;
+            border-radius: 5px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        #osama-btn {
+            right: 10px;
+        }
+
+        #jalal-btn {
+            top: 10px;
+        }
+
+        #xz-btn {
+            left: 10px;
+        }
+
+        #osama-btn:hover,
+        #jalal-btn:hover,
+        #xz-btn:hover {
+            background-color: #0b8ca3;
+        }
+
+        #modal,
+        #osama-modal,
+        #jalal-modal,
+        #xz-modal {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 300px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            z-index: 100;
+            padding: 20px;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translate(-50%, -40%);
+            }
+
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%);
+            }
+        }
+
+        #modal img,
+        #osama-modal img,
+        #jalal-modal img,
+        #xz-modal img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        #modal h3,
+        #osama-modal h3,
+        #jalal-modal h3,
+        #xz-modal h3 {
+            margin-top: 10px;
+            color: #333;
+            font-size: 1.2em;
+            animation: colorChange 2s infinite alternate;
+        }
+
+        #modal p,
+        #osama-modal p,
+        #jalal-modal p,
+        #xz-modal p {
+            color: #555;
+            font-size: 1em;
+            animation: colorChange 2s infinite alternate;
+        }
+
+        @keyframes colorChange {
+            0% {
+                color: #ff5722;
+            }
+
+            100% {
+                color: #0bd816;
+            }
+        }
+
+        .close-btn {
+            background: #ff5722;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .close-btn:hover {
+            background: #e64a19;
+        }
+
+        #overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 99;
+        }
+        @media (max-width: 768px) {
+    .glowing-btn {
+        font-size: 1.3em;
+        letter-spacing: 0.2em;
+        padding: 0.4em 0.8em;
+    }
+
+    #osama-btn, #jalal-btn, #xz-btn {
+        font-size: 0.8em;
+        padding: 8px 14px;
+    }
+
+    #osama-modal, #jalal-modal, #xz-modal {
+        width: 90%;
+        max-width: 280px;
+        padding: 15px;
+    }
+
+    #modal h3,
+    #modal p,
+    #osama-modal h3,
+    #osama-modal p,
+    #jalal-modal h3,
+    #jalal-modal p,
+    #xz-modal h3,
+    #xz-modal p {
+        font-size: 1em;
+    }
+
+    .close-btn {
+        font-size: 0.9em;
+        padding: 6px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .glowing-btn {
+        font-size: 1em;
+        letter-spacing: 0.1em;
+    }
+
+    #osama-btn, #jalal-btn, #xz-btn {
+        padding: 6px 10px;
+        font-size: 0.7em;
+    }
+
+    .close-btn {
+        font-size: 0.8em;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+    <div id="app">
+        <button class="glowing-btn">
+            <span class="glowing-txt">its a<span class="faulty-letter"> Gift RORO </span>
+        </button>
+<a href="love_me.html" style="display: inline-block; padding: 10px 20px; background-color: #007BFF; color: white; text-decoration: none; border-radius: 5px; text-align: center;">click me</a>    </div>
+
+    <div id="overlay"></div>
+
+
+
+    <div id="osama-modal">
+        <img src="img/osama.jpg" alt="Osama Image">
+        <h3>Osama Abdallah</h3>
+        <p></p>
+        <button class="close-btn">Close</button>
+    </div>
+
+    <div id="jalal-modal">
+        <img src="img/jalal.jpg" alt="Galal Image">
+        <h3>Galal Hussein</h3>
+        <p></p>
+        <button class="close-btn">Close</button>
+    </div>
+
+    <div id="xz-modal">
+        <img src="img/photo_2024-09-25_03-06-40.jpg" alt="XZ Image">
+        <h3>XZ</h3>
+        <p>Software Engineer - Tester Software</p>
+        <button class="close-btn">Close</button>
+    </div>
+
+    <script type="module">
+        import { particlesCursor } from 'https://unpkg.com/threejs-toys@0.0.8/build/threejs-toys.module.cdn.min.js'
+
+        const pc = particlesCursor({
+            el: document.getElementById('app'),
+            gpgpuSize: 512,
+            colors: [0x00fffc, 0x00fffc],
+            color: 0x1d9ae8,
+            coordScale: 0.5,
+            noiseIntensity: 0.005,
+            noiseTimeCoef: 0.0001,
+            pointSize: 2,
+            pointDecay: 0.0025,
+            sleepRadiusX: 250,
+            sleepRadiusY: 250,
+            sleepTimeCoefX: 0.001,
+            sleepTimeCoefY: 0.002
+        });
+
+        function updateCursor(event) {
+            const mouseX = event.clientX / window.innerWidth;
+            const mouseY = 1 - event.clientY / window.innerHeight;
+            pc.uniforms.uMousePos.value.set(mouseX, mouseY);
+        }
+
+        function randomizeParticles() {
+            pc.uniforms.uColor.value.set(Math.random() * 0xffffff);
+            pc.uniforms.uCoordScale.value = 0.001 + Math.random() * 2;
+            pc.uniforms.uNoiseIntensity.value = 0.0001 + Math.random() * 0.001;
+            pc.uniforms.uPointSize.value = 1 + Math.random() * 10;
+
+            setTimeout(() => {
+                pc.uniforms.uColor.value.set(0x000000);
+                pc.uniforms.uCoordScale.value = 0.001;
+                pc.uniforms.uNoiseIntensity.value = 0.0001;
+                pc.uniforms.uPointSize.value = 0;
+            }, 2000);
+        }
+
+        document.addEventListener('mousemove', updateCursor);
+        document.addEventListener('touchmove', (event) => {
+            const touch = event.touches[0];
+            const mouseX = touch.clientX / window.innerWidth;
+            const mouseY = 1 - touch.clientY / window.innerHeight;
+            pc.uniforms.uMousePos.value.set(mouseX, mouseY);
+        });
+
+        document.body.addEventListener('click', randomizeParticles);
+        document.body.addEventListener('touchstart', randomizeParticles);
+        const osamaBtn = document.getElementById('osama-btn');
+        const jalalBtn = document.getElementById('jalal-btn');
+        const xzBtn = document.getElementById('xz-btn');
+        const closeBtns = document.querySelectorAll('.close-btn');
+
+        const osamaModal = document.getElementById('osama-modal');
+        const jalalModal = document.getElementById('jalal-modal');
+        const xzModal = document.getElementById('xz-modal');
+        const overlay = document.getElementById('overlay');
+
+        function openModal(modal) {
+            modal.style.display = 'block';
+            overlay.style.display = 'block';
+        }
+
+        osamaBtn.addEventListener('click', () => openModal(osamaModal));
+        jalalBtn.addEventListener('click', () => openModal(jalalModal));
+        xzBtn.addEventListener('click', () => openModal(xzModal));
+
+        closeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                osamaModal.style.display = 'none';
+                jalalModal.style.display = 'none';
+                xzModal.style.display = 'none';
+                overlay.style.display = 'none';
+            });
+        });
+
+        overlay.addEventListener('click', () => {
+            osamaModal.style.display = 'none';
+            jalalModal.style.display = 'none';
+            xzModal.style.display = 'none';
+            overlay.style.display = 'none';
+        });
+
+        osamaBtn.addEventListener('click', () => {
+            osamaModal.style.display = 'block';
+            overlay.style.display = 'block';
+        });
+
+        jalalBtn.addEventListener('click', () => {
+            jalalModal.style.display = 'block';
+            overlay.style.display = 'block';
+        });
+
+        xzBtn.addEventListener('click', () => {
+            xzModal.style.display = 'block';
+            overlay.style.display = 'block';
+        });
+
+        closeBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                modal.style.display = 'none';
+                osamaModal.style.display = 'none';
+                jalalModal.style.display = 'none';
+                xzModal.style.display = 'none';
+                overlay.style.display = 'none';
+            });
+        });
+
+        overlay.addEventListener('click', () => {
+            modal.style.display = 'none';
+            osamaModal.style.display = 'none';
+            jalalModal.style.display = 'none';
+            xzModal.style.display = 'none';
+            overlay.style.display = 'none';
+        });
+    </script>
+</body>
+
+</html>

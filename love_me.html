@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هل تحبني؟ ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffccd5, #ffb3c6, #ff8fab, #ff6b8b);
+            min-height: 100vh;
+            width: 100%;
+            text-align: center;
+            overflow: hidden;
+            touch-action: none;
+            position: relative;
+            padding: 0;
+        }
+        
+        /* مساحة الحركة الكبيرة */
+        .play-area {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .container {
+            position: relative;
+            max-width: 900px;
+            width: 100%;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+            margin: 30px auto;
+            z-index: 10;
+            border: 5px solid #ffccd5;
+        }
+        
+        .header {
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 15;
+        }
+        
+        .header h1 {
+            color: #d32f2f;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.15);
+            animation: heartbeat 1.5s infinite;
+            background: linear-gradient(to right, #ff3366, #ff6699);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        
+        .question-box {
+            background: linear-gradient(135deg, #ffebee, #fce4ec);
+            padding: 30px;
+            border-radius: 25px;
+            margin: 30px 0;
+            box-shadow: 0 10px 25px rgba(255, 20, 147, 0.15);
+            border: 4px solid #ffccd5;
+            position: relative;
+            z-index: 15;
+        }
+        
+        .question {
+            font-size: 2.8rem;
+            color: #c2185b;
+            font-weight: bold;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            line-height: 1.4;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            margin: 50px 0;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 20;
+            min-height: 150px;
+        }
+        
+        .btn {
+            padding: 22px 60px;
+            font-size: 2rem;
+            border: none;
+            border-radius: 70px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.2);
+            min-width: 200px;
+            position: relative;
+            z-index: 100;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-yes {
+            background: linear-gradient(to right, #4CAF50, #2E7D32, #1B5E20);
+            color: white;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .btn-yes:active {
+            transform: scale(0.95);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-no {
+            background: linear-gradient(to right, #f44336, #c62828, #b71c1c);
+            color: white;
+            position: fixed;
+            transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 1000;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .btn-no:active {
+            transform: scale(0.95) !important;
+        }
+        
+        .message {
+            display: none;
+            margin: 40px 0;
+            padding: 35px;
+            background: linear-gradient(135deg, #ffebee, #f8bbd9, #f48fb1);
+            border-radius: 25px;
+            font-size: 3.5rem;
+            color: #c2185b;
+            font-weight: bold;
+            animation: pulse 1.5s infinite, fadeIn 0.8s ease;
+            box-shadow: 0 15px 35px rgba(255, 20, 147, 0.25);
+            border: 5px solid #ffccd5;
+            position: relative;
+            z-index: 15;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px) scale(0.9); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        
+        .hearts-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+        
+        .heart {
+            position: absolute;
+            color: #ff3366;
+            font-size: 32px;
+            opacity: 0;
+            animation: float 8s infinite linear;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(120vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            90% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(-100px) rotate(720deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+        
+        .touch-hint {
+            margin-top: 20px;
+            color: #888;
+            font-size: 1.3rem;
+            font-style: italic;
+            display: none;
+            position: relative;
+            z-index: 15;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            color: #777;
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 15;
+        }
+        
+        /* مؤشر السرعة */
+        .speed-indicator {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            font-weight: bold;
+            color: #ff3366;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .speed-bar {
+            width: 100px;
+            height: 10px;
+            background: #eee;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .speed-fill {
+            height: 100%;
+            background: linear-gradient(to right, #4CAF50, #f44336);
+            width: 50%;
+            transition: width 0.3s;
+        }
+        
+        /* تأثيرات خاصة للزر الهارب */
+        .run-effect {
+            animation: shake 0.4s ease;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(-15px) translateY(-10px); }
+            50% { transform: translateX(10px) translateY(15px); }
+            75% { transform: translateX(15px) translateY(-5px); }
+        }
+        
+        /* تأثير التوهج */
+        .glow {
+            box-shadow: 0 0 35px rgba(255, 50, 50, 0.9), 0 0 60px rgba(255, 100, 100, 0.6) !important;
+        }
+        
+        /* منطقة الأمان حول زر نعم */
+        .safety-zone {
+            position: absolute;
+            border-radius: 50%;
+            border: 3px dashed rgba(76, 175, 80, 0.5);
+            pointer-events: none;
+            z-index: 5;
+            transition: all 0.3s;
+        }
+        
+        @media (max-width: 992px) {
+            .container {
+                max-width: 95%;
+                margin: 20px auto;
+                padding: 25px;
+            }
+            
+            .header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .question {
+                font-size: 2.3rem;
+            }
+            
+            .btn {
+                padding: 20px 50px;
+                font-size: 1.8rem;
+                min-width: 180px;
+            }
+            
+            .buttons-container {
+                gap: 40px;
+                min-height: 180px;
+            }
+            
+            .message {
+                font-size: 2.8rem;
+                padding: 30px;
+            }
+            
+            .touch-hint {
+                display: block;
+            }
+            
+            .speed-indicator {
+                top: 10px;
+                left: 10px;
+                font-size: 0.9rem;
+                padding: 8px 15px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.3rem;
+            }
+            
+            .question {
+                font-size: 1.9rem;
+            }
+            
+            .btn {
+                padding: 18px 40px;
+                font-size: 1.6rem;
+                min-width: 160px;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 35px;
+                min-height: 250px;
+            }
+            
+            .message {
+                font-size: 2.3rem;
+                padding: 25px;
+            }
+            
+            .btn-no {
+                position: fixed;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.9rem;
+            }
+            
+            .question {
+                font-size: 1.6rem;
+            }
+            
+            .btn {
+                padding: 16px 35px;
+                font-size: 1.4rem;
+                min-width: 140px;
+            }
+            
+            .message {
+                font-size: 1.9rem;
+            }
+        }
+        
+        /* تأثيرات دخول */
+        .fade-in {
+            animation: fadeInUp 0.8s ease;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- مساحة الحركة الكبيرة للزر الهارب -->
+    <div class="play-area" id="play-area"></div>
+    
+    <!-- مؤشر السرعة -->
+    
+    <!-- المحتوى الرئيسي -->
+    <div class="container fade-in">
+        <div class="hearts-container" id="hearts-container"></div>
+        
+        <div class="header">
+            <h1> Do you love me ??? </h1>
+        </div>
+        
+       
+        <div class="buttons-container" id="buttons-container">
+            <button class="btn btn-yes" id="yes-btn">Yes  </button>
+            <button class="btn btn-no" id="no-btn">NO </button>
+        </div>
+                
+    
+        <div class="footer">
+        </div>
+    </div>
+
+    <script>
+         document.getElementById("yes-btn").addEventListener("click", function() {
+        window.location.href = "msg.html";
+    });
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesBtn = document.getElementById('yes-btn');
+            const noBtn = document.getElementById('no-btn');
+            const message = document.getElementById('message');
+            const question = document.getElementById('question');
+            const heartsContainer = document.getElementById('hearts-container');
+            const buttonsContainer = document.getElementById('buttons-container');
+            const playArea = document.getElementById('play-area');
+            const touchHint = document.getElementById('touch-hint');
+            const speedFill = document.getElementById('speed-fill');
+            const speedText = document.getElementById('speed-text');
+            const speedIndicator = document.getElementById('speed-indicator');
+            
+            // متغيرات التحكم
+            let noBtnClickCount = 0;
+            let isNoBtnRunning = false;
+            let runInterval;
+            let currentSpeed = 800; // سرعة الحركة (ميللي ثانية)
+            let escapeDistance = 200; // مسافة الهروب
+            let movementStrategy = 'smart'; // استراتيجية الحركة
+            let isTouching = false;
+            let lastMoveTime = 0;
+            let moveDelay = 100; // الحد الأدنى للحركة (ميللي ثانية)
+            
+            // تهيئة الصفحة
+            function init() {
+                // إنشاء القلوب
+                createHearts(25);
+                
+                // إعداد أحداث الزر الهارب
+                setupNoBtnBehavior();
+                
+                // إعداد أحداث زر نعم
+                setupYesBtnBehavior();
+                
+                // إعداد كشف اللمس للمساحة الكبيرة
+                setupTouchDetection();
+                
+                // بدء حركة الزر الهارب بعد تأخير
+                setTimeout(() => {
+                    startNoBtnMovement();
+                    updateQuestionText();
+                }, 1500);
+                
+                // عرض تلميحات للهواتف
+                if (isTouchDevice()) {
+                    touchHint.style.display = 'block';
+                    setTimeout(() => {
+                        touchHint.textContent = "المس أي مكان على الشاشة ليركض الزر بعيداً!";
+                    }, 3000);
+                }
+                
+                // إخفاء مؤشر السرعة مؤقتاً
+                setTimeout(() => {
+                    speedIndicator.style.opacity = '0.7';
+                }, 2000);
+            }
+            
+            // كشف إذا كان الجهاز يدعم اللمس
+            function isTouchDevice() {
+                return 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+            }
+            
+            // إنشاء القلوب العائمة
+            function createHearts(count = 20) {
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.classList.add('heart');
+                        heart.innerHTML = '<i class="fas fa-heart"></i>';
+                        
+                        // وضع عشوائي للقلب
+                        const leftPos = Math.random() * 100;
+                        const animationDelay = Math.random() * 8;
+                        const fontSize = 25 + Math.random() * 50;
+                        const colors = ['#ff3366', '#ff6699', '#ff0066', '#ff3366', '#ff0066'];
+                        const color = colors[Math.floor(Math.random() * colors.length)];
+                        const animationDuration = 5 + Math.random() * 8;
+                        
+                        heart.style.left = `${leftPos}%`;
+                        heart.style.fontSize = `${fontSize}px`;
+                        heart.style.animationDelay = `${animationDelay}s`;
+                        heart.style.animationDuration = `${animationDuration}s`;
+                        heart.style.color = color;
+                        
+                        heartsContainer.appendChild(heart);
+                        
+                        // إزالة القلب بعد انتهاء التحريك
+                        setTimeout(() => {
+                            if (heart.parentNode) {
+                                heart.remove();
+                            }
+                        }, (animationDelay + animationDuration) * 1000);
+                    }, i * 300);
+                }
+            }
+            
+            // إعداد سلوك زر "لا"
+            function setupNoBtnBehavior() {
+                // منع السلوك الافتراضي لللمس
+                noBtn.addEventListener('touchstart', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    handleNoBtnInteraction();
+                }, { passive: false });
+                
+                // تفاعل الماوس
+                noBtn.addEventListener('mouseenter', function() {
+                    if (!isTouching) {
+                        handleNoBtnInteraction();
+                    }
+                });
+                
+                // تفاعل النقر
+                noBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    handleNoBtnInteraction();
+                });
+                
+                // إعداد كشف الحركة بالقرب من الزر
+                document.addEventListener('mousemove', function(e) {
+                    if (!noBtn || noBtn.style.display === 'none') return;
+                    
+                    const btnRect = noBtn.getBoundingClientRect();
+                    const btnCenterX = btnRect.left + btnRect.width / 2;
+                    const btnCenterY = btnRect.top + btnRect.height / 2;
+                    
+                    const distance = Math.sqrt(
+                        Math.pow(e.clientX - btnCenterX, 2) + 
+                        Math.pow(e.clientY - btnCenterY, 2)
+                    );
+                    
+                    // إذا كان المؤشر قريباً جداً (أقل من 120px)
+                    if (distance < 120) {
+                        const now = Date.now();
+                        if (now - lastMoveTime > moveDelay) {
+                            handleNoBtnInteraction();
+                            lastMoveTime = now;
+                        }
+                    }
+                });
+            }
+            
+            // معالجة التفاعل مع زر "لا"
+            function handleNoBtnInteraction() {
+                noBtnClickCount++;
+                
+                // زيادة السرعة مع كل محاولة
+                if (currentSpeed > 200) {
+                    currentSpeed -= 50;
+                    updateSpeedIndicator();
+                }
+                
+                // زيادة مسافة الهروب
+                if (escapeDistance < 350) {
+                    escapeDistance += 20;
+                }
+                
+                // تغيير استراتيجية الحركة بعد عدة محاولات
+                if (noBtnClickCount > 10) {
+                    movementStrategy = 'random';
+                }
+                if (noBtnClickCount > 20) {
+                    movementStrategy = 'aggressive';
+                }
+                
+                // تحديث نص السؤال
+                updateQuestionText();
+                
+                // تحريك الزر بعيداً
+                moveNoBtnAway();
+                
+                // زيادة سرعة الحركة التلقائية
+                if (isNoBtnRunning) {
+                    clearInterval(runInterval);
+                    startNoBtnMovement();
+                }
+                
+                // تأثيرات بصرية
+                noBtn.classList.add('glow', 'run-effect');
+                setTimeout(() => {
+                    noBtn.classList.remove('glow', 'run-effect');
+                }, 500);
+                
+                // إضافة قلوب عند التفاعل
+                createHearts(3);
+            }
+            
+            // بدء حركة الزر الهارب
+            function startNoBtnMovement() {
+                if (isNoBtnRunning) return;
+                
+                isNoBtnRunning = true;
+                clearInterval(runInterval);
+                
+                runInterval = setInterval(() => {
+                    moveNoBtnAway();
+                }, currentSpeed);
+            }
+            
+            // تحريك الزر الهارب بعيداً
+            function moveNoBtnAway() {
+                if (!noBtn || noBtn.style.display === 'none') return;
+                
+                const viewportWidth = window.innerWidth;
+                const viewportHeight = window.innerHeight;
+                const btnRect = noBtn.getBoundingClientRect();
+                const btnWidth = btnRect.width;
+                const btnHeight = btnRect.height;
+                
+                // حساب الحدود المسموحة للحركة
+                const minX = 10;
+                const maxX = viewportWidth - btnWidth - 10;
+                const minY = 10;
+                const maxY = viewportHeight - btnHeight - 10;
+                
+                let newX, newY;
+                let attempts = 0;
+                const maxAttempts = 20;
+                
+                // اختيار استراتيجية الحركة
+                switch(movementStrategy) {
+                    case 'smart':
+                        // حركة ذكية: الابتعاد عن المؤشر وزر نعم
+                        newX = calculateSmartPosition(btnRect, minX, maxX, minY, maxY);
+                        newY = calculateSmartPosition(btnRect, minX, maxX, minY, maxY, false);
+                        break;
+                        
+                    case 'random':
+                        // حركة عشوائية
+                        newX = minX + Math.random() * (maxX - minX);
+                        newY = minY + Math.random() * (maxY - minY);
+                        break;
+                        
+                    case 'aggressive':
+                        // حركة عدوانية: الابتعاد إلى أقصى الحدود
+                        if (Math.random() > 0.5) {
+                            newX = Math.random() > 0.5 ? minX : maxX;
+                        } else {
+                            newX = minX + Math.random() * (maxX - minX);
+                        }
+                        
+                        if (Math.random() > 0.5) {
+                            newY = Math.random() > 0.5 ? minY : maxY;
+                        } else {
+                            newY = minY + Math.random() * (maxY - minY);
+                        }
+                        break;
+                        
+                    default:
+                        newX = minX + Math.random() * (maxX - minX);
+                        newY = minY + Math.random() * (maxY - minY);
+                }
+                
+                // التأكد من أن الموقع الجيد في الحدود
+                newX = Math.max(minX, Math.min(maxX, newX));
+                newY = Math.max(minY, Math.min(maxY, newY));
+                
+                // تطبيق الحركة
+                noBtn.style.left = `${newX}px`;
+                noBtn.style.top = `${newY}px`;
+                
+                // إضافة تأثير اهتزاز خفيف
+                setTimeout(() => {
+                    noBtn.classList.add('run-effect');
+                    setTimeout(() => {
+                        noBtn.classList.remove('run-effect');
+                    }, 400);
+                }, 50);
+            }
+            
+            // حساب موقع ذكي للزر الهارب
+            function calculateSmartPosition(btnRect, minX, maxX, minY, maxY, isX = true) {
+                // الحصول على موقع زر نعم
+                const yesBtnRect = yesBtn.getBoundingClientRect();
+                const yesBtnCenterX = yesBtnRect.left + yesBtnRect.width / 2;
+                const yesBtnCenterY = yesBtnRect.top + yesBtnRect.height / 2;
+                
+                // الحصول على موقع المؤشر إذا كان موجوداً
+                let mouseX = null, mouseY = null;
+                
+                // محاولة الابتعاد عن زر نعم والمؤشر
+                let avoidX = yesBtnCenterX;
+                let avoidY = yesBtnCenterY;
+                
+                // إذا كان هناك مؤشر، تجنبه أيضاً
+                if (window.lastMousePosition) {
+                    avoidX = (avoidX + window.lastMousePosition.x) / 2;
+                    avoidY = (avoidY + window.lastMousePosition.y) / 2;
+                }
+                
+                const btnCenterX = btnRect.left + btnRect.width / 2;
+                const btnCenterY = btnRect.top + btnRect.height / 2;
+                
+                // حساب اتجاه الهروب
+                const escapeDirectionX = btnCenterX < avoidX ? -1 : 1;
+                const escapeDirectionY = btnCenterY < avoidY ? -1 : 1;
+                
+                // حساب الموقع الجديد
+                if (isX) {
+                    let newX = btnCenterX + escapeDirectionX * escapeDistance;
+                    
+                    // إضافة بعض العشوائية
+                    newX += (Math.random() - 0.5) * 100;
+                    
+                    // التأكد من البقاء في الحدود
+                    return Math.max(minX + btnRect.width/2, Math.min(maxX - btnRect.width/2, newX));
+                } else {
+                    let newY = btnCenterY + escapeDirectionY * escapeDistance;
+                    
+                    // إضافة بعض العشوائية
+                    newY += (Math.random() - 0.5) * 100;
+                    
+                    // التأكد من البقاء في الحدود
+                    return Math.max(minY + btnRect.height/2, Math.min(maxY - btnRect.height/2, newY));
+                }
+            }
+            
+            // تحديث مؤشر السرعة
+            function updateSpeedIndicator() {
+                const speedPercentage = Math.max(0, Math.min(100, 100 - ((currentSpeed - 100) / 700) * 100));
+                speedFill.style.width = `${speedPercentage}%`;
+                
+                // تحديث نص السرعة
+                if (currentSpeed <= 300) {
+                    speedText.textContent = 'سريع جداً!';
+                    speedFill.style.background = 'linear-gradient(to right, #f44336, #d32f2f)';
+                } else if (currentSpeed <= 500) {
+                    speedText.textContent = 'سريع';
+                    speedFill.style.background = 'linear-gradient(to right, #ff9800, #f57c00)';
+                } else if (currentSpeed <= 700) {
+                    speedText.textContent = 'متوسط';
+                    speedFill.style.background = 'linear-gradient(to right, #4CAF50, #388E3C)';
+                } else {
+                    speedText.textContent = 'بطيء';
+                    speedFill.style.background = 'linear-gradient(to right, #2196F3, #1976D2)';
+                }
+            }
+            
+            // تحديث نص السؤال
+            function updateQuestionText() {
+                const messages = [
+                    ["اختر إجابتك بحكمة...", "آه، لقد هرب! حاول مرة أخرى!", "إنه سريع! حاول أن تمسكه!", 
+                     "لا تستسلم! حاول بسرعة أكبر!", "إنه يخاف منك! استمر في المطاردة!", 
+                     "آه... هذا صعب! ربما جرب زر 'نعم'؟", "مستحيل أن تمسكه!", "إنه أسرع من البرق!", 
+                     "جرب زر 'نعم' فهو لا يهرب!", "أعتقد أنه يخاف من الإجابة ب'لا'!", 
+                     "ربما حان الوقت لتقول 'نعم'! 😊", "لقد أصبح أسرع! مستحيل الإمساك به!", 
+                     "يحاول الهروب من مشاعره! 😅", "أنت تصبح أبطأ وهو أسرع!", 
+                     "الوقت ينفد! قل نعم بسرعة!", "هذا ليس عدلاً! يتحرك في كل مكان!", 
+                     "لقد حاولت {count} مرة ولم تمسكه!", "استسلم وقل نعم! 😉", 
+                     "الحب ينتظرك على زر نعم! 💖", "هذا الزر لديه خوف من الرفض! 😂"],
+                    
+                    ["المزيد من المحاولات سيجعله أسرع!", "السرعة تزداد مع كل محاولة!", 
+                     "حاول المسه بسرعة خاطفة!", "استخدم خدعة ما!", "ربما تحتاج لمساعدة?", 
+                     "جرب النقر في مكان آخر لتحريكه!", "الزر يعرف نواياك! 😄", 
+                     "كلما حاولت أكثر، كلما هرب أسرع!", "هذه معركة خاسرة! 💘"]
+                ];
+                
+                let msgIndex = Math.min(noBtnClickCount, messages[0].length - 1);
+                
+                // بعد تجاوز الحد، استخدام رسائل عشوائية
+                if (noBtnClickCount >= messages[0].length) {
+                    const randomGroup = Math.random() > 0.7 ? 1 : 0;
+                    const groupMessages = messages[randomGroup];
+                    msgIndex = Math.floor(Math.random() * groupMessages.length);
+                    
+                    // استبدال {count} بعدد المحاولات
+                    question.innerHTML = groupMessages[msgIndex].replace('{count}', noBtnClickCount);
+                } else {
+                    question.innerHTML = messages[0][msgIndex];
+                }
+                
+                // تغيير لون السؤال بعد عدة محاولات
+                if (noBtnClickCount > 5) {
+                    question.style.color = '#d32f2f';
+                }
+                if (noBtnClickCount > 10) {
+                    question.style.color = '#b71c1c';
+                }
+            }
+            
+            // إعداد كشف اللمس للمساحة الكبيرة
+            function setupTouchDetection() {
+                if (!isTouchDevice()) return;
+                
+                document.addEventListener('touchstart', function(e) {
+                    isTouching = true;
+                    
+                    // إذا كان اللمس قريباً من زر لا، تحريكه
+                    const touch = e.touches[0];
+                    const btnRect = noBtn.getBoundingClientRect();
+                    
+                    if (touch) {
+                        window.lastMousePosition = { x: touch.clientX, y: touch.clientY };
+                        
+                        const distance = Math.sqrt(
+                            Math.pow(touch.clientX - (btnRect.left + btnRect.width/2), 2) + 
+                            Math.pow(touch.clientY - (btnRect.top + btnRect.height/2), 2)
+                        );
+                        
+                        if (distance < 150) {
+                            handleNoBtnInteraction();
+                        }
+                    }
+                }, { passive: true });
+                
+                document.addEventListener('touchend', function() {
+                    isTouching = false;
+                }, { passive: true });
+                
+                document.addEventListener('touchmove', function(e) {
+                    const touch = e.touches[0];
+                    if (touch) {
+                        window.lastMousePosition = { x: touch.clientX, y: touch.clientY };
+                    }
+                }, { passive: true });
+            }
+            
+            // تتبع حركة الماوس لتجنبها
+            document.addEventListener('mousemove', function(e) {
+                window.lastMousePosition = { x: e.clientX, y: e.clientY };
+            });
+            
+            // إعداد زر "نعم"
+            function setupYesBtnBehavior() {
+                yesBtn.addEventListener('click', function() {
+                    handleYesBtnClick();
+                });
+                
+                // دعم اللمس لزر نعم
+                yesBtn.addEventListener('touchstart', function(e) {
+                    e.stopPropagation();
+                }, { passive: true });
+            }
+            
+            // معالجة النقر على زر "نعم"
+            function handleYesBtnClick() {
+                // إيقاف حركة زر "لا"
+                clearInterval(runInterval);
+                isNoBtnRunning = false;
+                
+                // إخفاء العناصر
+                question.style.display = 'none';
+                document.querySelector('.question-box').style.display = 'none';
+                yesBtn.style.display = 'none';
+                noBtn.style.display = 'none';
+                touchHint.style.display = 'none';
+                speedIndicator.style.display = 'none';
+                
+                // عرض رسالة "أحبك"
+                message.style.display = 'block';
+                
+                // إضافة الكثير من القلوب
+                createHearts(50);
+                
+                // مواصلة إضافة القلوب
+                let heartInterval = setInterval(() => {
+                    createHearts(10);
+                }, 800);
+                
+                // إيقاف إضافة القلوب بعد 8 ثوان
+                setTimeout(() => {
+                    clearInterval(heartInterval);
+                }, 8000);
+                
+                // تغيير خلفية الجسم
+                document.body.style.background = 'linear-gradient(135deg, #ffccd5, #ffb3c6, #ff8fab, #ff6b8b, #ff3366)';
+                
+                // رسالة نهاية
+                setTimeout(() => {
+                    const loveMessage = document.createElement('div');
+                    loveMessage.innerHTML = `
+                        <div style="font-size: 2.5rem; color: white; margin-top: 30px; text-shadow: 2px 2px 8px rgba(0,0,0,0.3);">
+                            💕 لقد اخترت الحب! 💕
+                        </div>
+                        <div style="font-size: 1.5rem; color: #ffebee; margin-top: 15px;">
+                            كان هذا اختباراً، والحب دائماً هو الإجابة الصحيحة!
+                        </div>
+                    `;
+                    document.querySelector('.container').appendChild(loveMessage);
+                }, 2000);
+            }
+            
+            // بدء التطبيق
+            init();
+        });
+    </script>
+</body>
+</html>
